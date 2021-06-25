@@ -68,12 +68,12 @@ git clone https://github.com/apache/pulsar
 git checkout v2.8.0
 cd pulsar
 mvn clean install -DskipTests -f tests/pom.xml
-```shell
+```
 
 Run the build from the sources
 ```shell
 mvn clean install -DskipTests
-```shell
+```
 
 ## 2. Update project version and tag
 
@@ -89,7 +89,10 @@ mvn release:prepare -Darguments="-DskipTests" -DautoVersionSubmodules -Papache-r
 ```
 Answer to the questions. The tag name should be like 'v2.8.0'
 
-# Commit
+# Stage artifacts
+
+mvn release:perform -DreleaseProfiles=apache-release  -Darguments="-DskipTests"  -Papache-release
+
 git commit -m 'Release 2.X.0' -a
 
 # Create a "candidate" tag
