@@ -60,10 +60,7 @@ git push origin branch-2.X
 
 ## 1. Ensure that the build is passing
 
-Run the build from the sources
-```shell
-mvn clean install
-```shell
+
 
 Probably you have to build the integration tests artifacts from Pulsar repo
 ```shell
@@ -71,6 +68,11 @@ git clone https://github.com/apache/pulsar
 git checkout v2.8.0
 cd pulsar
 mvn clean install -DskipTests -f tests/pom.xml
+```shell
+
+Run the build from the sources
+```shell
+mvn clean install -DskipTests
 ```shell
 
 ## 2. Update project version and tag
