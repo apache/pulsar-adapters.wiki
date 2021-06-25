@@ -1,7 +1,7 @@
 # WORK-IN-PROGRESS
 
 
-This page contains instructions for Pulsar committers on how to perform a release.
+This page contains instructions for Pulsar committers on how to perform a release for Pulsar Adapters
 
 Please refer to the wiki on the main Pulsar repo in order to setup your environment
 [https://github.com/apache/pulsar/wiki](https://github.com/apache/pulsar/wiki)
@@ -9,6 +9,11 @@ Please refer to the wiki on the main Pulsar repo in order to setup your environm
 If you haven't already done it, [create and publish the GPG key](https://github.com/apache/pulsar/wiki/Create-GPG-keys-to-sign-release-artifacts) to sign the release artifacts.
 
 Before you start the next release steps, make sure you have installed the **JDK8** and maven **3.6.1**. 
+
+## Ensure the Pulsar has been released
+
+Usually a release from this repo matches a release of the main repo, so for instance the 2.8.0 release will be based on Pulsar 2.8.0.
+This means that Pulsar 2.8.0 must be released before cutting the 2.8.0 release from this repo.
 
 ## Release workflow
 
@@ -50,7 +55,15 @@ in the process:
 git clone git@github.com:apache/pulsar-adapters.git
 cd pulsar
 git checkout -b branch-2.X origin/master
-```
+git push origin branch-2.X
+```shell
+
+## 1. Ensure that the build is passing
+
+Run the build from the sources
+```shell
+mvn clean install
+```shell
 
 ## 2. Update project version and tag
 
