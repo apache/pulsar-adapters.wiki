@@ -65,6 +65,14 @@ Run the build from the sources
 mvn clean install
 ```shell
 
+Probably you have to build the integration tests artifacts from Pulsar repo
+```shell
+git clone https://github.com/apache/pulsar
+git checkout v2.8.0
+cd pulsar
+mvn clean install -DskipTests -f tests/pom.xml
+```shell
+
 ## 2. Update project version and tag
 
 During the release process, we are going to initially create
