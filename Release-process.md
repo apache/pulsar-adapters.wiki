@@ -93,48 +93,6 @@ Answer to the questions. The tag name should be like 'v2.8.0'
 
 mvn release:perform -DreleaseProfiles=apache-release  -Darguments="-DskipTests"  -Papache-release
 
-git commit -m 'Release 2.X.0' -a
-
-# Create a "candidate" tag
-export GPG_TTY=$(tty)
-git tag -u $USER@apache.org v2.X.0-candidate-1 -m 'Release v2.X.0-candidate-1'
-
-# Push both the branch and the tag to Github repo
-git push origin branch-2.X
-git push origin v2.X.0-candidate-1
-```
-
-For minor release, tag is like `2.3.1`.
-
-## 3. Build and inspect the artifacts
-
-```shell
-mvn install
-```
-
-After the build, there will be 4 generated artifacts:
-
-TODO
-
-Inspect the artifacts:
- * Check that the `LICENSE` and `NOTICE` files cover all included jars for the -bin package)
-   - Use script to cross-validate `LICENSE` file with included jars:
-      ```
-      src/check-binary-license distribution/server/target/apache-pulsar-2.x.0-bin.tar.gz
-      ```
- * Unpack src package: `distribution/server/target/apache-pulsar-2.X.0-src.tar.gz`
-   - Run Apache RAT to verify the license headers in the `src` package:
-      ```shell
-      cd apache-pulsar-2.X.0
-      mvn apache-rat:check
-      ```
- * Unpack bin package: `distribution/server/target/apache-pulsar-2.X.0-bin.tar.gz`, Check that the standalone Pulsar service starts correctly:
- ```shell
- cd apache-pulsar-2.X.0
- bin/pulsar standalone
- ```
-
-
 ## 4. Sign and stage the artifacts
 
 The `src` and `bin` artifacts need to be signed and uploaded to the dist SVN
@@ -153,27 +111,17 @@ cd pulsar-dist-dev
 
 # '-candidate-1' needs to be incremented in case of multiple iteration in getting
 #    to the final release)
-svn mkdir pulsar-2.X.0-candidate-1
+svn mkdir pulsar-adapters-2.X.0-candidate-1
 
 cd pulsar-2.X.0-candidate-1
-$PULSAR_PATH/src/stage-release.sh .
+cp $PULSAR_ADAPTERS_HOME/target/apache-pulsar-2.8.0-src.tar.gz* .
+md512sum apache-pulsar-2.8.0-src.tar.gz
 
 svn add *
-svn ci -m 'Staging artifacts and signature for Pulsar release 2.X.0'
+svn ci -m 'Staging artifacts and signature for Pulsar Adapter release 2.X.0'
 ```
 
 ## 5. Stage artifacts in maven
-
-Upload the artifacts to ASF Nexus:
-
-```shell
-export APACHE_USER=$USER
-export APACHE_PASSWORD=$MY_PASSWORD
-export GPG_TTY=$(tty)
-mvn deploy -DskipTests -Papache-release --settings src/settings.xml
-```
-
-This will ask for the GPG key passphrase and then upload to the staging repository.
 
 Login to ASF Nexus repository at https://repository.apache.org
 
@@ -185,20 +133,6 @@ minutes. Once complete click "Refresh" and now a link to the staging repository
 should be available, something like
 https://repository.apache.org/content/repositories/orgapachepulsar-XYZ
 
-
-## 6. Move master branch to next version
-
-We need to move master version to next iteration `X + 1`.
-
-```
-git checkout master
-./src/set-project-version.sh 2.Y.0-SNAPSHOT
-
-git commit -m 'Bumped version to 2.Y.0-SNAPSHOT' -a
-```
-
-Since this needs to be merged in `master`, we need to follow the regular process
-and create a Pull Request on github.
 
 ## 7. Write release notes
 
