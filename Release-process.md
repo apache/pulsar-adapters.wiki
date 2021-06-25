@@ -85,9 +85,9 @@ In this process the maven version of the project will always
 be the final one.
 
 ```shell
-TODO
+mvn release:prepare -Darguments="-DskipTests" -DautoVersionSubmodules -Papache-release
 ```
-
+Answer to the questions. The tag name should be like 'v2.8.0'
 
 # Commit
 git commit -m 'Release 2.X.0' -a
