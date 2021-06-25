@@ -115,7 +115,8 @@ svn mkdir pulsar-adapters-2.X.0-candidate-1
 
 cd pulsar-2.X.0-candidate-1
 cp $PULSAR_ADAPTERS_HOME/target/apache-pulsar-2.8.0-src.tar.gz* .
-md512sum apache-pulsar-2.8.0-src.tar.gz
+sha512sum apache-pulsar-2.8.0-src.tar.gz > apache-pulsar-2.8.0-src.tar.gz.sha512sum
+
 
 svn add *
 svn ci -m 'Staging artifacts and signature for Pulsar Adapter release 2.X.0'
