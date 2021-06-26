@@ -152,7 +152,7 @@ Send an email on the Pulsar Dev mailing list:
 To: dev@pulsar.apache.org
 Subject: [VOTE] Apache Pulsar AdaptersRelease 2.X.0 Candidate 1
 
-This is the first release candidate for Apache Pulsar, version 2.X.0.
+This is the first release candidate for Apache Pulsar Adapters, version 2.8.0.
 
 It fixes the following issues:
 https://github.com/apache/pulsar-adapters/milestone/8?closed=1
@@ -164,24 +164,25 @@ Note that we are voting upon the source (tag), binaries are provided for
 convenience.
 
 Source and binary files:
-https://dist.apache.org/repos/dist/dev/pulsar/pulsar-adapters-2.X.0-candidate-1/
+https://dist.apache.org/repos/dist/dev/pulsar/pulsar-adapters-2.8.0-candidate-1/
 
 SHA-512 checksums:
 
-f7cc55137281d5257e3c8127e1bc7016408834b1  apache-pulsar-adapters-2.x.0-SNAPSHOT-src.tar.gz
+6f1f34fc454fdaa9b5065d0dce96d468d8b5081cff333564cb88dca7e9c9aba828bb7469bb8c3aa4d23fe653d1a03285418d9ba36d5617a39a783e0433d01dba  apache-pulsar-2.8.0-src.tar.gz
 
 Maven staging repo:
-https://repository.apache.org/content/repositories/orgapachepulsar-169/
+https://repository.apache.org/content/repositories/orgapachepulsar-1091/
 
 The tag to be voted upon:
-v2.X.0-candidate-1 (21f4a4cffefaa9391b79d79a7849da9c539af834)
-https://github.com/apache/pulsar-adapters/releases/tag/v2.X.0-candidate-1
+ v2.8.0-candidate-1 (581fee3b68caaf74122e7051e9741494b57fcbd7)
+https://github.com/apache/pulsar-adapters/releases/tag/v2.8.0-candidate-1
 
 Pulsar's KEYS file containing PGP keys we use to sign the release:
 https://dist.apache.org/repos/dist/dev/pulsar/KEYS
 
-Please download the the source package, and follow the README to build
-and run the Pulsar standalone service.
+Please download the the source package, and follow the README to build the Pulsar Adapters code
+
+
 ```
 
 The vote should be open for at least 72 hours (3 days). Votes from Pulsar PMC members
@@ -228,6 +229,9 @@ commodity hardware. It provides simple pub-sub semantics over topics,
 guaranteed at-least-once delivery of messages, automatic cursor management for
 subscribers, and cross-datacenter replication.
 
+Pulsar Adapters is a secondary package that includes many integration with third party projects
+like Apache Log4j, Apache Kafka and Apache Storm.
+ 
 For Pulsar release details and downloads, visit:
 
 https://pulsar.apache.org/download
