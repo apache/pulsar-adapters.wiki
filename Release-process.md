@@ -18,23 +18,23 @@ This means that Pulsar 2.8.0 must be released before cutting the 2.8.0 release f
 ## Release workflow
 
 The steps for releasing are as follows:
-1. Create release branch
-2. Update project version and tag
-3. Build and inspect the artifacts
-4. Inspect the artifacts
-5. Stage artifacts in maven
-6. Move master branch to next version
-7. Write release notes
-8. Run the vote
-9. Promote the release
-10. Update release notes
-11. Update the site
-12. Announce the release 
-13. Remove old releases
+- Create release branch
+- Update project version and tag
+- Build and inspect the artifacts
+- Inspect the artifacts
+- Stage artifacts in maven
+- Move master branch to next version
+- Write release notes
+- Run the vote
+- Promote the release
+- Update release notes
+- Update the site
+- Announce the release 
+- Remove old releases
 
 The following are details for each step.
 
-## 1. Create the release branch
+## Create the release branch
 
 We are going to create a branch from `master` to `branch-v2.X`
 where the tag will be generated and where new fixes will be
@@ -58,9 +58,7 @@ git checkout -b branch-2.X origin/master
 git push origin branch-2.X
 ```shell
 
-## 1. Ensure that the build is passing
-
-
+## Ensure that the build is passing
 
 Probably you have to build the integration tests artifacts from Pulsar repo
 ```shell
@@ -75,7 +73,7 @@ Run the build from the sources
 mvn clean install -DskipTests
 ```
 
-## 2. Update project version and tag
+## Update project version and tag
 
 During the release process, we are going to initially create
 "candidate" tags, that after verification and approval will
@@ -93,7 +91,7 @@ Answer to the questions. The tag name should be like 'v2.8.0'
 
 mvn release:perform -DreleaseProfiles=apache-release  -Darguments="-DskipTests"  -Papache-release
 
-## 4. Sign and stage the artifacts
+## Sign and stage the artifacts
 
 The `src` and `bin` artifacts need to be signed and uploaded to the dist SVN
 repository for staging.
@@ -122,7 +120,7 @@ svn add *
 svn ci -m 'Staging artifacts and signature for Pulsar Adapter release 2.X.0'
 ```
 
-## 5. Stage artifacts in maven
+## Stage artifacts in maven
 
 Login to ASF Nexus repository at https://repository.apache.org
 
@@ -135,7 +133,7 @@ should be available, something like
 https://repository.apache.org/content/repositories/orgapachepulsar-XYZ
 
 
-## 7. Write release notes
+## Write release notes
 
 Check the milestone in Github associated with the release.
 https://github.com/apache/pulsar-adapters/milestones?closed=1
@@ -150,7 +148,7 @@ Send an email on the Pulsar Dev mailing list:
 
 ```
 To: dev@pulsar.apache.org
-Subject: [VOTE] Apache Pulsar AdaptersRelease 2.X.0 Candidate 1
+Subject: [VOTE] Apache Pulsar Adapters Release 2.X.0 Candidate 1
 
 This is the first release candidate for Apache Pulsar Adapters, version 2.8.0.
 
@@ -180,7 +178,7 @@ https://github.com/apache/pulsar-adapters/releases/tag/v2.8.0-candidate-1
 Pulsar's KEYS file containing PGP keys we use to sign the release:
 https://dist.apache.org/repos/dist/dev/pulsar/KEYS
 
-Please download the the source package, and follow the README to build the Pulsar Adapters code
+Please download the source package, and follow the README to build the Pulsar Adapters code
 
 
 ```
@@ -191,7 +189,7 @@ vote as well.
 
 If the release is approved here, we can then proceed to next step.
 
-## 9. Promote the release
+## Promote the release
 
 Create the final git tag:
 
@@ -211,7 +209,7 @@ select the staging repository associated with the RC candidate that was approved
 will be like `orgapachepulsar-XYZ`. Select the repository and click on "Release". Artifacts
 will now be made available on Maven central.
 
-## 17. Announce the release
+## Announce the release
 
 Once the release artifacts are available in the Apache Mirrors and the website is updated,
 we need to announce the release.
@@ -249,7 +247,7 @@ The Pulsar Team
 Send the email in plain text mode since the announce@apache.org mailing list will reject messages with text/html content.
 In Gmail, there's an option to set `Plain text mode` in the `⋮`/ `More options` menu.
 
-## 19. Remove old releases
+## Remove old releases
 
 Remove the old releases (if any). We only need the latest release there, older releases are
 available through the Apache archive:
