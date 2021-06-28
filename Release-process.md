@@ -89,19 +89,11 @@ Answer to the questions. The tag name should be like 'v2.8.0'
 
 # Stage artifacts
 
+```shell
 mvn release:perform -DreleaseProfiles=apache-release  -Darguments="-DskipTests"  -Papache-release
-
-## Sign and stage the artifacts
-
-The `src` and `bin` artifacts need to be signed and uploaded to the dist SVN
-repository for staging.
-
-Before running the script, make sure that the `user@apache.org` code signing key is the default gpg signing key.
-One way to ensure this is to create/edit file `~/.gnupg/gnupg.conf` and add a line
 ```
-default-key <key fingerprint>
-```
-where `<key fingerprint>` should be replaced with the private key fingerprint for the `user@apache.org` key. The key fingerprint can be found in `gpg -K` output.
+
+## Stage the artifacts
 
 ```shell
 svn co https://dist.apache.org/repos/dist/dev/pulsar pulsar-dist-dev
@@ -113,7 +105,9 @@ svn mkdir pulsar-adapters-2.X.0-candidate-1
 
 cd pulsar-2.X.0-candidate-1
 cp $PULSAR_ADAPTERS_HOME/target/apache-pulsar-2.8.0-src.tar.gz* .
-sha512sum apache-pulsar-2.8.0-src.tar.gz > apache-pulsar-2.8.0-src.tar.gz.sha512sum
+mv apache-pulsar-2.8.0-src.tar.gz apache-pulsar-adapters-2.8.0-src.tar.gz
+mv apache-pulsar-2.8.0-src.tar.gz.asc apache-pulsar-adapters-2.8.0-src.tar.gz.asc
+sha512sum apache-pulsar-adapters-2.8.0-src.tar.gz > apache-pulsar-adapters-2.8.0-src.tar.gz.sha512sum
 
 
 svn add *
