@@ -203,6 +203,10 @@ select the staging repository associated with the RC candidate that was approved
 will be like `orgapachepulsar-XYZ`. Select the repository and click on "Release". Artifacts
 will now be made available on Maven central.
 
+## Update Pulsar WebSite
+
+Send a PR in order to add the release to the website Download page.
+
 ## Announce the release
 
 Once the release artifacts are available in the Apache Mirrors and the website is updated,
