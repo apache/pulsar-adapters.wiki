@@ -85,7 +85,7 @@ be the final one.
 ```shell
 mvn release:prepare -Darguments="-DskipTests" -DautoVersionSubmodules -Papache-release
 ```
-Answer to the questions. The tag name should be like 'v2.8.0'
+Answer to the questions. The tag name should be like 'v2.8.0-candidate-1'
 
 # Stage artifacts
 
