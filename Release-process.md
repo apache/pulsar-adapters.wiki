@@ -96,21 +96,19 @@ mvn release:perform -DreleaseProfiles=apache-release  -Darguments="-DskipTests" 
 ## Stage the artifacts
 
 ```shell
-svn co https://dist.apache.org/repos/dist/dev/pulsar pulsar-dist-dev
-cd pulsar-dist-dev
-
-# '-candidate-1' needs to be incremented in case of multiple iteration in getting
-#    to the final release)
 VERSION=2.X.0
-svn mkdir pulsar-adapters-$VERSION-candidate-1
+RCVERSION=2.X.0-candidate-1
+PULSAR_ADAPTERS_HOME="path/to/pulsar-adapters"
 
-cd pulsar-adapters-$VERSION-candidate-1
+svn mkdir -m "Add directory for pulsar-adapters $RCVERSION release" https://dist.apache.org/repos/dist/dev/pulsar/pulsar-adapters-$RCVERSION
+svn co https://dist.apache.org/repos/dist/dev/pulsar/pulsar-adapters-$RCVERSION
+
+cd pulsar-adapters-$RCVERSION
 cp $PULSAR_ADAPTERS_HOME/target/apache-pulsar-adapters-$VERSION-src.tar.gz* .
 sha512sum apache-pulsar-adapters-$VERSION-src.tar.gz > apache-pulsar-adapters-$VERSION-src.tar.gz.sha512sum
 
-
 svn add *
-svn ci -m "Staging artifacts and signature for Pulsar Adapter release $VERSION"
+svn ci -m "Staging artifacts and signature for Pulsar Adapter $RCVERSION"
 ```
 
 ## Stage artifacts in maven
