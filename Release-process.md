@@ -12,8 +12,8 @@ Before you start the next release steps, make sure you have installed the **JDK8
 
 ## Ensure the Pulsar has been released
 
-Usually a release from this repo matches a release of the main repo, so for instance the 2.8.0 release will be based on Pulsar 2.8.0.
-This means that Pulsar 2.8.0 must be released before cutting the 2.8.0 release from this repo.
+Usually a release from this repo matches a release of the main repo, so for instance the 2.11.0 release will be based on Pulsar 2.11.0.
+This means that Pulsar 2.11.0 must be released before cutting the 2.11.0 release from this repo.
 
 ## Release workflow
 
@@ -63,7 +63,7 @@ git push origin branch-2.X
 Probably you have to build the integration tests artifacts from Pulsar repo
 ```shell
 git clone https://github.com/apache/pulsar
-git checkout v2.8.0
+git checkout v2.X.0
 cd pulsar
 mvn clean install -DskipTests -f tests/pom.xml
 ```
@@ -85,7 +85,7 @@ be the final one.
 ```shell
 mvn release:prepare -Darguments="-DskipTests" -DautoVersionSubmodules -Papache-release
 ```
-Answer to the questions. The tag name should be like 'v2.8.0-candidate-1'
+Answer to the questions. The tag name should be like 'v2.11.0-candidate-1'
 
 # Stage artifacts
 
@@ -101,17 +101,16 @@ cd pulsar-dist-dev
 
 # '-candidate-1' needs to be incremented in case of multiple iteration in getting
 #    to the final release)
-svn mkdir pulsar-adapters-2.X.0-candidate-1
+VERSION=2.X.0
+svn mkdir pulsar-adapters-$VERSION-candidate-1
 
-cd pulsar-2.X.0-candidate-1
-cp $PULSAR_ADAPTERS_HOME/target/apache-pulsar-2.8.0-src.tar.gz* .
-mv apache-pulsar-2.8.0-src.tar.gz apache-pulsar-adapters-2.8.0-src.tar.gz
-mv apache-pulsar-2.8.0-src.tar.gz.asc apache-pulsar-adapters-2.8.0-src.tar.gz.asc
-sha512sum apache-pulsar-adapters-2.8.0-src.tar.gz > apache-pulsar-adapters-2.8.0-src.tar.gz.sha512sum
+cd pulsar-adapters-$VERSION-candidate-1
+cp $PULSAR_ADAPTERS_HOME/target/apache-pulsar-adapters-$VERSION-src.tar.gz* .
+sha512sum apache-pulsar-adapters-$VERSION-src.tar.gz > apache-pulsar-adapters-$VERSION-src.tar.gz.sha512sum
 
 
 svn add *
-svn ci -m 'Staging artifacts and signature for Pulsar Adapter release 2.X.0'
+svn ci -m "Staging artifacts and signature for Pulsar Adapter release $VERSION"
 ```
 
 ## Stage artifacts in maven
@@ -144,7 +143,7 @@ Send an email on the Pulsar Dev mailing list:
 To: dev@pulsar.apache.org
 Subject: [VOTE] Apache Pulsar Adapters Release 2.X.0 Candidate 1
 
-This is the first release candidate for Apache Pulsar Adapters, version 2.8.0.
+This is the first release candidate for Apache Pulsar Adapters, version 2.X.0.
 
 It fixes the following issues:
 https://github.com/apache/pulsar-adapters/milestone/8?closed=1
@@ -156,18 +155,18 @@ Note that we are voting upon the source (tag), binaries are provided for
 convenience.
 
 Source and binary files:
-https://dist.apache.org/repos/dist/dev/pulsar/pulsar-adapters-2.8.0-candidate-1/
+https://dist.apache.org/repos/dist/dev/pulsar/pulsar-adapters-2.X.0-candidate-1/
 
 SHA-512 checksums:
 
-6f1f34fc454fdaa9b5065d0dce96d468d8b5081cff333564cb88dca7e9c9aba828bb7469bb8c3aa4d23fe653d1a03285418d9ba36d5617a39a783e0433d01dba  apache-pulsar-2.8.0-src.tar.gz
+6f1f34fc454fdaa9b5065d0dce96d468d8b5081cff333564cb88dca7e9c9aba828bb7469bb8c3aa4d23fe653d1a03285418d9ba36d5617a39a783e0433d01dba  apache-pulsar-2.X.0-src.tar.gz
 
 Maven staging repo:
 https://repository.apache.org/content/repositories/orgapachepulsar-1091/
 
 The tag to be voted upon:
- v2.8.0-candidate-1 (581fee3b68caaf74122e7051e9741494b57fcbd7)
-https://github.com/apache/pulsar-adapters/releases/tag/v2.8.0-candidate-1
+v2.X.0-candidate-1 (581fee3b68caaf74122e7051e9741494b57fcbd7)
+https://github.com/apache/pulsar-adapters/releases/tag/v2.X.0-candidate-1
 
 Pulsar's KEYS file containing PGP keys we use to sign the release:
 https://dist.apache.org/repos/dist/dev/pulsar/KEYS
@@ -194,7 +193,7 @@ git push origin v2.X.0
 
 Promote the artifacts on the release location(repo https://dist.apache.org/repos/dist/release limited to PMC, You may need a PMC member's help if you are not one):
 ```shell
-svn move -m "release 2.X.Y" https://dist.apache.org/repos/dist/dev/pulsar/pulsar-adapters-2.X.0-candidate-1 \
+svn move -m "release 2.X.0" https://dist.apache.org/repos/dist/dev/pulsar/pulsar-adapters-2.X.0-candidate-1 \
          https://dist.apache.org/repos/dist/release/pulsar/pulsar-adapters-2.X.0
 ```
 
