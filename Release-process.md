@@ -8,7 +8,7 @@ Please refer to the wiki on the main Pulsar repo in order to setup your environm
 
 If you haven't already done it, [create and publish the GPG key](https://github.com/apache/pulsar/wiki/Create-GPG-keys-to-sign-release-artifacts) to sign the release artifacts.
 
-Before you start the next release steps, make sure you have installed the **JDK8** and maven **3.6.1**. 
+Before you start the next release steps, make sure you have installed the **JDK17** and maven **3.6.1**. 
 
 ## Ensure the Pulsar has been released
 
