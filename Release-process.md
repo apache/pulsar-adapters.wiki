@@ -97,7 +97,7 @@ mvn release:perform -DreleaseProfiles=apache-release  -Darguments="-DskipTests" 
 
 ```shell
 VERSION=2.X.0
-RCVERSION=2.X.0-candidate-1
+RCVERSION=$VERSION-candidate-1
 PULSAR_ADAPTERS_HOME="path/to/pulsar-adapters"
 
 svn mkdir -m "Add directory for pulsar-adapters $RCVERSION release" https://dist.apache.org/repos/dist/dev/pulsar/pulsar-adapters-$RCVERSION
