@@ -124,3 +124,7 @@ Replace `pom.xml`:
 </project>
 ```
 
+Verify the Maven can download the package from Maven staging repo:
+```
+mvn clean install -DskipTests
+```
