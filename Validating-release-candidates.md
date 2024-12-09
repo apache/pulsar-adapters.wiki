@@ -37,3 +37,26 @@ cd apache-pulsar-adapters-$VERSION-src
 mvn clean install -DskipTests
 ```
 
+Run unit test:
+```
+mvn -B -ntp -pl '!org.apache.pulsar.tests:pulsar-kafka-compat-client-test,!org.apache.pulsar.tests:pulsar-spark-test' clean verify
+```
+
+Run integration test:
+```
+git clone --depth 50 --single-branch --branch v3.0.7  https://github.com/apache/pulsar
+cd pulsar
+mvn -B -ntp -f tests/pom.xml -pl org.apache.pulsar.tests:tests-parent,org.apache.pulsar.tests:integration install
+docker pull apachepulsar/pulsar-all:3.0.7
+docker pull apachepulsar/pulsar:3.0.7
+docker tag apachepulsar/pulsar-all:3.0.7 apachepulsar/pulsar-all:latest
+docker tag apachepulsar/pulsar:3.0.7 apachepulsar/pulsar:latest
+mvn -B -ntp -f tests/docker-images/pom.xml install -pl org.apache.pulsar.tests:latest-version-image -am -Pdocker,-main -DskipTests
+
+# go back to the adapters directory.
+cd ..
+mvn -B -ntp -pl org.apache.pulsar.tests:pulsar-kafka-compat-client-test,org.apache.pulsar.tests:pulsar-spark-test -am -DintegrationTests -DskipTests -DredirectTestOutputToFile=false clean verify
+```
+
+
+
