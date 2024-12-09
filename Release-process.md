@@ -56,7 +56,7 @@ git clone git@github.com:apache/pulsar-adapters.git
 cd pulsar
 git checkout -b branch-2.X origin/master
 git push origin branch-2.X
-```shell
+```
 
 ## Ensure that the build is passing
 
@@ -65,7 +65,12 @@ Probably you have to build the integration tests artifacts from Pulsar repo
 git clone https://github.com/apache/pulsar
 git checkout v2.X.0
 cd pulsar
-mvn clean install -DskipTests -f tests/pom.xml
+mvn -B -ntp -f tests/pom.xml -pl org.apache.pulsar.tests:tests-parent,org.apache.pulsar.tests:integration install -DskipTests
+docker pull apachepulsar/pulsar-all:2.X.0
+docker pull apachepulsar/pulsar:2.X.0
+docker tag apachepulsar/pulsar-all:2.X.0 apachepulsar/pulsar-all:latest
+docker tag apachepulsar/pulsar:2.X.0 apachepulsar/pulsar:latest
+mvn -B -ntp -f tests/docker-images/pom.xml install -pl org.apache.pulsar.tests:latest-version-image -am -Pdocker,-main -DskipTests
 ```
 
 Run the build from the sources
@@ -90,7 +95,7 @@ Answer to the questions. The tag name should be like 'v2.11.0-candidate-1'
 # Stage artifacts
 
 ```shell
-mvn release:perform -DreleaseProfiles=apache-release  -Darguments="-DskipTests"  -Papache-release
+mvn release:perform -DreleaseProfiles=apache-release -Darguments="-DskipTests"  -Papache-release
 ```
 
 ## Stage the artifacts
@@ -106,6 +111,7 @@ svn co https://dist.apache.org/repos/dist/dev/pulsar/pulsar-adapters-$RCVERSION
 cd pulsar-adapters-$RCVERSION
 cp $PULSAR_ADAPTERS_HOME/target/apache-pulsar-adapters-$VERSION-src.tar.gz* .
 sha512sum apache-pulsar-adapters-$VERSION-src.tar.gz > apache-pulsar-adapters-$VERSION-src.tar.gz.sha512sum
+gpg --armor --output apache-pulsar-adapters-$VERSION-src.tar.gz.asc --detach-sig apache-pulsar-adapters-$VERSION-src.tar.gz
 
 svn add *
 svn ci -m "Staging artifacts and signature for Pulsar Adapter $RCVERSION"
